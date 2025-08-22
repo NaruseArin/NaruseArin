@@ -1,0 +1,66 @@
+<!-- <!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>if-else</title>
+</head>
+<body>
+    <h3>if-else를 이용한 학점 매기기</h3>
+    <hr>
+    <script>
+        let grade;
+        let score = prompt("鳴瀬アリン님 점수를 입력하세요",100); // 여기의 ",100"은 프롬프트에 뜰 기본 값임.
+        score = parseInt(score);
+        if(score >= 90)
+            grade = "A";
+        else if(score >= 80)
+            grade = "B";
+        else if(score >= 70)
+            grade = "C";
+        else if (score >= 60)
+            grade = "D";
+        else
+            grade = "F";
+        document.write(score + "점은 " + grade + "입니다.<br>")
+    </script>
+</body>
+</html>-->
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>if-else</title>
+</head>
+<body>
+    <h3>if-else를 이용한 학점 매기기</h3>
+    <hr>
+    <script>
+        let grade,scoreT;
+        let score = prompt("鳴瀬アリン님 점수를 입력하세요",100); // 여기의 ",100"은 프롬프트에 뜰 기본 값임.
+        scoreT = parseInt(score/10);
+        switch (scoreT) {
+            case 10:
+            case 9: 
+                grade = "A";
+                break;
+            case 8: 
+                grade = "B";
+                break;
+            case 7: 
+                grade = "C";
+                break;
+            case 6: 
+                grade = "D";
+                break;
+            default: 
+                grade = "F";
+                break;
+        }
+        document.write(score + "점은 " + grade + "입니다.<br>")
+    </script>
+</body>
+</html>

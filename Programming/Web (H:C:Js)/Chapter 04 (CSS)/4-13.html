@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>박스 모델</title>
+    <style>
+        body { background : ghostwhite; }
+        span { background : deepskyblue; }
+        div.box {
+            background : yellow;
+            border-style : solid; /* 직선 */
+            border-color : peru;
+            margin : 40px; /* ( 200px 300px 500px 100px; ) -> 북/동/남/서 의 시계 방향으로 지정할 수 있다. */
+            border-width : 30px;
+            padding : 20px;         /* padding은 박스 내부의 여백. margin과 같은 방식으로 적용 가능하다. */
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <span>DIVDIVDIV</span>
+    </div>
+</body>
+</html>

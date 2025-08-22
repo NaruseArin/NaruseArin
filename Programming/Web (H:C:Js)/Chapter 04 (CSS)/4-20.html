@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Making shadow below div box</title>
+    <style>
+        .redBox { box-shadow: 10px 10px red ; }
+        .blurBox { box-shadow: 10px 10px 5px skyblue; }
+        .multiEffect { box-shadow:  2px 2px 2px black inset,
+                                    0 0 25px blue,
+                                    0 0 5px darkblue; }
+        div { 
+            width : 150px;
+            height: 70px;
+            padding: 10px;
+            margin : 20px;
+            border : 10px solid lightgray;
+            background-image : url("media/spongebob.png");
+            background-size : 150px 100px;
+            background-repeat : no-repeat;
+         }
+    </style>
+</head>
+<body>
+    <h3>Making shadow below div box</h3>
+    <hr>
+    <div class="redBox">Together with Patrick</div>
+    <div class="blurBox">Together with Patrick</div>
+    <div class="multiEffect">Together with Patrick</div>
+</body>
+</html>

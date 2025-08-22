@@ -1,0 +1,3 @@
+id selector : 한 번만 사용 가능
+class selector : 여러 번 사용 가능
+

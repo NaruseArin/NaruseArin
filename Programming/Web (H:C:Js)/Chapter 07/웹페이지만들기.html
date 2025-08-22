@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- ⓵⓶⓷⓸⓹⓺⓻⓼⓽⓾ -->
+<!--  -->
+<!-- ⓵ href 모두 <ul> 달기 -->
+<!-- ⓶ '좋아하는 책' 각 항목 위에 마우스 올리면 책 사진이 뜨도록 구현하기-->
+<!-- ⓷ -->
+<!-- ⓸ -->
+<!-- ⓹ -->
+<!-- ⓺ -->
+<!-- ⓻ -->
+<!-- ⓼ -->
+<!-- ⓽ -->
+<!-- ⓾ -->
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>鳴瀬 雅䗲's Web Page</title>
+        <style>
+                summary {
+                        font-size: 20px;
+                        font-weight: bold;
+                }
+
+                #playlistMenu {
+                        font-size: 25px;
+                }
+
+                li a:hover {
+                        color: #e74c3c;
+                        transition: color 0.3s ease;
+                }
+
+                /* Reset default styles */
+                * {
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                }
+
+                /* Global styles */
+                body {
+                        font-family: 'Noto Sans KR', 'Arial', sans-serif;
+                        background-color: #f5f5f5;
+                        color: #333;
+                        line-height: 1.6;
+                        padding: 20px;
+                }
+
+                /* Header */
+                header {
+                        text-align: center;
+                        padding: 20px 0;
+                        background: linear-gradient(135deg, #2c3e50, #3498db);
+                        color: white;
+                        border-radius: 10px;
+                        margin-bottom: 20px;
+                }
+
+                header h1 {
+                        font-size: 2.5em;
+                        margin-bottom: 10px;
+                        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+                }
+
+                header h3 a {
+                        color: #ecf0f1;
+                        text-decoration: none;
+                        font-size: 1.2em;
+                        transition: color 0.3s ease;
+                }
+
+                header h3 a:hover {
+                        color: #f1c40f;
+                }
+
+                header details {
+                        margin-bottom: 10px;
+                }
+
+                header summary {
+                        cursor: pointer;
+                        padding: 10px;
+                        background: linear-gradient(135deg, #2c3e50, #3498db);
+                        color: white;
+                        border-radius: 5px;
+                        transition: background-color 0.3s ease;
+                }
+
+                header summary:hover {
+                        background-color: #2980b9;
+                }
+
+                header details[open] summary {
+                        background-color: #2980b9;
+                }
+
+                header ul {
+                        list-style: none;
+                        padding-left: 20px;
+                        margin-top: 10px;
+                }
+
+                header li {
+                        margin: 5px 0;
+                }
+
+                header li a {
+                        color: #2c3e50;
+                        text-decoration: none;
+                        font-size: 1.1em;
+                        transition: color 0.3s ease;
+                }
+
+                header li a:hover {
+                        color: #e74c3c;
+                }
+
+                /* Navigation */
+                nav {
+                        background-color: #fff;
+                        padding: 20px;
+                        border-radius: 10px;
+                        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                        margin-bottom: 20px;
+                }
+
+                nav details {
+                        margin-bottom: 10px;
+                }
+
+                nav summary {
+                        cursor: pointer;
+                        padding: 10px;
+                        background-color: #3498db;
+                        color: white;
+                        border-radius: 5px;
+                        transition: background-color 0.3s ease;
+                }
+
+                nav summary:hover {
+                        background-color: #2980b9;
+                }
+
+                nav details[open] summary {
+                        background-color: #2980b9;
+                }
+
+                nav ul {
+                        list-style: none;
+                        padding-left: 20px;
+                        margin-top: 10px;
+                }
+
+                nav li {
+                        margin: 5px 0;
+                }
+
+                nav li a {
+                        color: #2c3e50;
+                        text-decoration: none;
+                        font-size: 1.1em;
+                        transition: color 0.3s ease;
+                }
+
+                nav li a:hover {
+                        color: #e74c3c;
+                }
+
+                /* Sections */
+                section {
+                        background-color: #fff;
+                        padding: 20px;
+                        border-radius: 10px;
+                        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                        margin-bottom: 20px;
+                        width: 80%;
+                        float: left;
+                }
+
+                section summary {
+                        list-style: none;
+                }
+
+                section li a {
+                        color: #2c3e50;
+                        transition: color 0.3s ease;
+                }
+
+                section li a:hover {
+                        color: #f1c40f;
+                }
+
+                section h3 a:hover {
+                        color: #f1c40f;
+                }
+
+                section header h2 {
+                        font-size: 1.8em;
+                        color: #2c3e50;
+                        margin-bottom: 10px;
+                        border-bottom: 2px solid #3498db;
+                        padding-bottom: 5px;
+                }
+
+                section article a {
+                        color: #3498db;
+                        text-decoration: none;
+                        font-weight: bold;
+                }
+
+                section article a:hover {
+                        color: #f1c40f;
+                        transition: color 0.3s ease;
+                }
+
+                section footer h2 {
+                        font-size: 1.5em;
+                        color: #2c3e50;
+                        margin-top: 20px;
+                }
+
+                section summary li {
+                        color: aliceblue;
+                }
+
+                /* Aside */
+                aside {
+                        background-color: #ecf0f1;
+                        padding: 20px;
+                        border-radius: 10px;
+                        margin-bottom: 10px;
+                        width: 20%;
+                        float: right;
+                }
+
+                aside details summary {
+                        font-size: 1.8em;
+                        color: #2c3e50;
+                        cursor: pointer;
+                }
+
+                aside ul {
+                        list-style: disc;
+                        padding-left: 20px;
+                        margin-top: 10px;
+                        padding-bottom: 30px;
+                }
+
+                aside li {
+                        margin: 5px 0;
+                        color: #333;
+                }
+
+                /* Footer */
+                footer {
+                        text-align: center;
+                        padding: 20px;
+                        background-color: #1590e2;
+                        color: white;
+                        border-radius: 10px;
+                        width: 100%;
+                        clear: both;
+                }
+
+                footer h3 {
+                        font-size: 1.5em;
+                }
+
+                /* Class Clarification */
+                .media img {
+                        display: none;
+                }
+
+                .media:hover img {
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                }
+
+                .logo li a img {
+                        max-width: 100%;
+                        width: auto;
+                        height: auto;
+                        display: block;
+                }
+
+                .logo {
+                        display: flex;
+                        align-items: center;
+                        flex-direction: column;
+                }
+
+                /* Responsive design */
+                @media (max-width: 768px) {
+                        body {
+                                padding: 10px;
+                        }
+
+                        header h1 {
+                                font-size: 2em;
+                        }
+
+                        nav,
+                        section,
+                        aside {
+                                padding: 15px;
+                        }
+
+                        nav summary {
+                                font-size: 1.2em;
+                        }
+
+                        section header h2 {
+                                font-size: 1.5em;
+                        }
+                }
+
+                @media (max-width: 480px) {
+                        header h1 {
+                                font-size: 1.5em;
+                        }
+
+                        nav li a {
+                                font-size: 1em;
+                        }
+
+                        section header h2 {
+                                font-size: 1.3em;
+                        }
+
+                        aside details summary {
+                                font-size: 1.3em;
+                        }
+                }
+        </style>
+</head>
+
+<body>
+        <header>
+                <h1>『 鳴瀬 雅䗲の Web Page 』</h1>
+                <h3><a href="https://www.kopo.ac.kr/gumi/content.do?menu=4986" target="_blank">폴리텍대학 구미캠퍼스
+                                (A.I.Software)</a></h3>
+        </header>
+        <nav>
+                <details>
+                        <summary id="playlistMenu">〜自慢のplaylistですので、ゆっくり聴きながら<br>&emsp;ウェブページを楽しんで下さい！〜</summary>
+                        <details>
+                                <summary>T-square</summary>
+                                <li><a href="https://www.youtube.com/watch?v=BPtzLLe-5NM&list=RDBPtzLLe-5NM&start_radio=1"
+                                                target="_blank">「Unexpected
+                                                Lover(New York 1987 Live Version)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=CkH2MuT5j1I&list=RDBPtzLLe-5NM&index=3"
+                                                target="_blank">「ガーティの夢 (Live,1992 F1
+                                                Sound Concert)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=JSlJrnrK9Tg&list=RDJSlJrnrK9Tg&start_radio=1"
+                                                target="_blank">「Hearts(New York
+                                                1987 Live Version)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=cpVr2RdtJt8&list=RDcpVr2RdtJt8&start_radio=1"
+                                                target="_blank">「Samurai
+                                                Metropolis」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=CLhEaKQJ7CU&list=RDCLhEaKQJ7CU&start_radio=1&t=392s"
+                                                target="_blank">「Live
+                                                "Natural" (1990)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=oKzvRGLmflw" target="_blank">「Omens Of
+                                                Love」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=J3sxucJwCNo&list=RDJ3sxucJwCNo&start_radio=1"
+                                                target="_blank">「DANDELION HILL」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=jFb_Rywmzmk&list=RDjFb_Rywmzmk&start_radio=1"
+                                                target="_blank">「Sunnyside Cruise (35th Anniversary Concert)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=KDVKaE_yg0U&list=RDKDVKaE_yg0U&start_radio=1"
+                                                target="_blank">「Explorer」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=E9G3uvIm2aw&list=RDE9G3uvIm2aw&start_radio=1"
+                                                target="_blank">「Triumph」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=IH_u4o4M4Tc&list=RDIH_u4o4M4Tc&start_radio=1"
+                                                target="_blank">「MEGALITH」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=itmV8eKKNVg&list=RDitmV8eKKNVg&start_radio=1"
+                                                target="_blank">「Takarajima」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=jpNAOgxmY2s&list=RDjpNAOgxmY2s&start_radio=1"
+                                                target="_blank">「Copacabana」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ils_W4FURgY&list=RDils_W4FURgY&start_radio=1"
+                                                target="_blank">「Sailing the Ocean」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=FZaUPGjjA4c&list=RDFZaUPGjjA4c&start_radio=1"
+                                                target="_blank">「TRUTH (LIVE)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=KCZ2DXjj3xk&list=RDKCZ2DXjj3xk&start_radio=1"
+                                                target="_blank">「Temps,10 p.m.」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=9jicFDOPKM8&list=RD9jicFDOPKM8&start_radio=1"
+                                                target="_blank">「Sister Marian」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=myarl8OradA&list=RDmyarl8OradA&start_radio=1"
+                                                target="_blank">「Twilight in Upper West」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=g9MT_3-m9VA&list=RDg9MT_3-m9VA&start_radio=1"
+                                                target="_blank">「In
+                                                The Grid」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=CtnJ_lx_JAM&list=RDCtnJ_lx_JAM&start_radio=1"
+                                                target="_blank">「Breeze
+                                                And You」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Casiopea</summary>
+                                <li><a href="https://www.youtube.com/watch?v=S0Xm1PWb07o&list=RDS0Xm1PWb07o&start_radio=1"
+                                                target="_blank">「Looking up (1985
+                                                両国国技館 Live)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=AKgjOCuW_MU&list=RDAKgjOCuW_MU&start_radio=1"
+                                                target="_blank">「Galactic Funk
+                                                (Live at ABC Hall,1980)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=6GEI3PpXEAo&list=RD6GEI3PpXEAo&start_radio=1&t=1097s"
+                                                target="_blank">「Mint
+                                                Jams (1982)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=17Nn3SeGo3M&list=RD17Nn3SeGo3M&start_radio=1"
+                                                target="_blank">「Sunnyside Feelin'」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=lqQzFZpYW_Q&list=RDlqQzFZpYW_Q&start_radio=1"
+                                                target="_blank">「Cyber Zone」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zIK1Vn6Va3w&list=RDzIK1Vn6Va3w&start_radio=1"
+                                                target="_blank">「Domino Line」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Fourplay</summary>
+                                <li><a href="https://www.youtube.com/watch?v=nIpTtu7kzhE&list=RDnIpTtu7kzhE&start_radio=1"
+                                                target="_blank">「An Evening of
+                                                Fourplay Live, 1994」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=UYakuOsK-r8&list=RDUYakuOsK-r8&start_radio=1"
+                                                target="_blank">「101 Eastbound
+                                                (Live in Tokyo with New Japan Philharmonic Orchestra 2013)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=-zcubjIan6s&list=RD-zcubjIan6s&start_radio=1"
+                                                target="_blank">「Chant」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=kL54q48y-oM&list=RDkL54q48y-oM&start_radio=1"
+                                                target="_blank">「Between the
+                                                sheets」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Steve Vai</summary>
+                                <li><a href="https://www.youtube.com/watch?v=Yw74sDWPH7U&list=RDYw74sDWPH7U&start_radio=1"
+                                                target="_blank">「Tender
+                                                Surrender」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=e0AjQUI5NN4&list=RDe0AjQUI5NN4&start_radio=1"
+                                                target="_blank">「For The Love Of
+                                                God」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=3t4JxHiRmj0&list=RD3t4JxHiRmj0&start_radio=1"
+                                                target="_blank">「The Crying
+                                                Machine」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Stevie Ray Vaughan</summary>
+                                <li><a href="https://www.youtube.com/watch?v=kfjXp4KTTY8&list=RDkfjXp4KTTY8&start_radio=1"
+                                                target="_blank">「Pride And Joy
+                                                (Live at Montreux 1982)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=cFwTbsKkqxE&list=RDcFwTbsKkqxE&start_radio=1"
+                                                target="_blank">「Voodoo Child
+                                                (Live From Austin T)」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Guns N Roses</summary>
+                                <li><a href="https://www.youtube.com/watch?v=1w7OgIMMRc4&list=RD1w7OgIMMRc4&start_radio=1"
+                                                target="_blank">「Sweet Child O'
+                                                Mine」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zRIbf6JqkNc&list=RDzRIbf6JqkNc&start_radio=1"
+                                                target="_blank">「Don't Cry」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=8SbUC-UaAxE&list=RD8SbUC-UaAxE&start_radio=1"
+                                                target="_blank">「November
+                                                Rain」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=gXVGZv9Ya6w&list=RDgXVGZv9Ya6w&start_radio=1"
+                                                target="_blank">「Knockin' On
+                                                Heaven's Door」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Extreme</summary>
+                                <li><a href="https://www.youtube.com/watch?v=IqP76XWHQI0&list=RDIqP76XWHQI0&start_radio=1"
+                                                target="_blank">「Get The Funk
+                                                Out」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=nDWjWfLU2kQ&list=PLnUNgWk4CcyYU72jYSd3DhcxKAECf7wuO&index=11"
+                                                target="_blank">「Play
+                                                With Me」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=csC9f7iinjw&list=PLnUNgWk4CcybSWFLkif5p86fZjaaA6VUm&index=10"
+                                                target="_blank">「Suzi
+                                                (Wants Her All Day What?)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=UrIiLvg58SY&list=RDUrIiLvg58SY&start_radio=1"
+                                                target="_blank">「More Than
+                                                Words」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=rBfvusNE13k&list=RDrBfvusNE13k&start_radio=1"
+                                                target="_blank">「Midnight
+                                                Express」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=eU0IsuZ9FUM&list=RDeU0IsuZ9FUM&start_radio=1"
+                                                target="_blank">「Cynical」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=T8D0gvyrBQQ&list=RDT8D0gvyrBQQ&start_radio=1"
+                                                target="_blank">「Hip Today」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=Jtfaz1Mz71Q&list=RDJtfaz1Mz71Q&start_radio=1"
+                                                target="_blank">「No Respect」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=GvVVefz8kX4&list=RDGvVVefz8kX4&start_radio=1&rv=Jtfaz1Mz71Q"
+                                                target="_blank">「There
+                                                Is No God」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=dJmakAFc8UU&list=PLnUNgWk4CcybjSipIQKRzyUXbVDRXli_a&index=11"
+                                                target="_blank">「Unconditionally」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=VFjZT4jZ0II&list=PLnUNgWk4CcybjSipIQKRzyUXbVDRXli_a&index=12"
+                                                target="_blank">「Waiting
+                                                For The Punchline」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=6bfISleud8c&list=PLnUNgWk4CcybjSipIQKRzyUXbVDRXli_a&index=9"
+                                                target="_blank">「Evilangelist」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>Mr.Big</summary>
+                                <li><a href="https://www.youtube.com/watch?v=-Hr0rBXILMY&list=RD-Hr0rBXILMY&start_radio=1"
+                                                target="_blank">「Green-Tinted
+                                                Sixties Mind」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=L6-uJLteKek&list=RDL6-uJLteKek&start_radio=1"
+                                                target="_blank">「To Be With
+                                                You」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Za9LY6Q3EuI&list=RDZa9LY6Q3EuI&start_radio=1"
+                                                target="_blank">「Wild World」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=AyYoc5JGY7c&list=RDAyYoc5JGY7c&start_radio=1"
+                                                target="_blank">「Just Take My
+                                                Heart」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=W_TO8nZRokA&list=RDW_TO8nZRokA&start_radio=1"
+                                                target="_blank">「Nothing But
+                                                Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=JJCujOkUUS0&list=RDJJCujOkUUS0&start_radio=1"
+                                                target="_blank">「Goin' Where The
+                                                Wind Blows」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=v9U9j9OOG3M&list=RDv9U9j9OOG3M&start_radio=1"
+                                                target="_blank">「Alive And
+                                                Kickin'」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=GoSD0DLQII0&list=RDGoSD0DLQII0&start_radio=1"
+                                                target="_blank">「Addicted To That
+                                                Rush」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=46BCpSJKIjw&list=RD46BCpSJKIjw&start_radio=1"
+                                                target="_blank">「Daddy, Brother,
+                                                Lover, Little Boy」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=k06xf5tYavA&list=RDk06xf5tYavA&start_radio=1"
+                                                target="_blank">「Stay
+                                                Together」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Van Halen</summary>
+                                <li><a href="https://www.youtube.com/watch?v=L9r-NxuYszg&list=RDL9r-NxuYszg&start_radio=1"
+                                                target="_blank">「Eruption Guitar
+                                                Solo 1987 Live (New Haven, Connecticut)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=SwYN7mTi6HM&list=RDSwYN7mTi6HM&start_radio=1"
+                                                target="_blank">「Jump」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=fuKDBPw8wQA&list=RDfuKDBPw8wQA&start_radio=1"
+                                                target="_blank">「Panama」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Vk40agdxpk8&list=RDVk40agdxpk8&start_radio=1"
+                                                target="_blank">「316」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Nz7FDHlu52U&list=RDVk40agdxpk8&index=2"
+                                                target="_blank">「Cathedral」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ZtBOtBrfJM4&list=RDZtBOtBrfJM4&start_radio=1"
+                                                target="_blank">「Little
+                                                Guitars」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=m4akn6e59TQ&list=RDm4akn6e59TQ&start_radio=1"
+                                                target="_blank">「Mean Street」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=cM7GZXeH6-g&list=RDcM7GZXeH6-g&start_radio=1"
+                                                target="_blank">「Spanish Fly」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>Pat Metheny</summary>
+                                <li><a href="https://www.youtube.com/watch?v=v1G7DD0WJTs&list=RDv1G7DD0WJTs&start_radio=1"
+                                                target="_blank">「The Girl From
+                                                Ipanema (Antonio Carlos Jobim)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=HbW4FmlN3M8&list=RDHbW4FmlN3M8&start_radio=1"
+                                                target="_blank">「Cherish (The
+                                                Association)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Y3BTNpHQzL0&list=RDY3BTNpHQzL0&start_radio=1"
+                                                target="_blank">「That's The Way I
+                                                Always Heard It Should Be (Carly Simon)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=f92FliQ-V6g&list=PLtU5VjIEbWd_6-E3tbb_vDFS_Q51np9DD&index=2"
+                                                target="_blank">「The
+                                                Moon Song (With Charlie Haden)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=t9E3G1Z0D-4&list=PLtU5VjIEbWd_6-E3tbb_vDFS_Q51np9DD&index=1"
+                                                target="_blank">「And
+                                                I Love Her (The Beatles)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=uXbYq9JvGVI&list=RDuXbYq9JvGVI&start_radio=1"
+                                                target="_blank">「Have You Heard
+                                                (1992)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=N6I02UdoT6w&list=RDN6I02UdoT6w&start_radio=1"
+                                                target="_blank">「Are you going
+                                                with me」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=iOnbeapXujo&list=RDiOnbeapXujo&start_radio=1"
+                                                target="_blank">「Last Train
+                                                Home」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=GtLQi1wbVok&list=RDGtLQi1wbVok&start_radio=1"
+                                                target="_blank">「September
+                                                Fifteenth」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=swsa8T2NbY0&list=RDswsa8T2NbY0&start_radio=1"
+                                                target="_blank">「Slip Away」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=rKhgpIsqlSQ&list=RDrKhgpIsqlSQ&start_radio=1"
+                                                target="_blank">「5-5-7」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=k8Rk4NDVvdM&list=RDk8Rk4NDVvdM&start_radio=1"
+                                                target="_blank">「Don't Know
+                                                Why」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Vy6RZpZS0lQ&list=OLAK5uy_kyn4VrkhQcLg38yXce1MISpwqCvnwYZNw"
+                                                target="_blank">「One
+                                                Quiet Night」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=At-fXp2sfX8&list=OLAK5uy_kyn4VrkhQcLg38yXce1MISpwqCvnwYZNw&index=5"
+                                                target="_blank">「Time
+                                                Goes On」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=0cNR7o74Gds&list=OLAK5uy_kyn4VrkhQcLg38yXce1MISpwqCvnwYZNw&index=9"
+                                                target="_blank">「Over
+                                                on 4th Street」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ud2ACpPtHKE&list=OLAK5uy_kyn4VrkhQcLg38yXce1MISpwqCvnwYZNw&index=11"
+                                                target="_blank">「North
+                                                to South, East to West」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Red Hot Chili Peppers</summary>
+                                <li><a href="https://www.youtube.com/watch?v=YlUKcNNmywk&list=RDYlUKcNNmywk&start_radio=1"
+                                                target="_blank">「Californication」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=8DyziWtkfBw&list=RD8DyziWtkfBw&start_radio=1"
+                                                target="_blank">「Can't Stop」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=s6GIT4RhFv0&list=RDs6GIT4RhFv0&start_radio=1"
+                                                target="_blank">「Snow (Hey
+                                                Oh)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=4FkfyssnHqU&list=RD4FkfyssnHqU&start_radio=1"
+                                                target="_blank">「Dani
+                                                California」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=fQc5MoEZqMI&list=PLwgJr-cqDzUFoQtIxl3ZeVnPzgvDyma8r&index=5"
+                                                target="_blank">「Hump
+                                                de Bump」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=-877RlLrhJA&list=PLwgJr-cqDzUFoQtIxl3ZeVnPzgvDyma8r&index=7"
+                                                target="_blank">「Slow
+                                                Cheetah」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=mzJj5-lubeM&list=RDmzJj5-lubeM&start_radio=1"
+                                                target="_blank">「Scar Tissue」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>The Beatles</summary>
+                                <li><a href="https://www.youtube.com/watch?v=NrgmdOz227I&list=RDNrgmdOz227I&start_radio=1"
+                                                target="_blank">「Yesterday」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=QDYfEBY9NM4&list=RDQDYfEBY9NM4&start_radio=1"
+                                                target="_blank">「Let It Be」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=A_MjCqQoLLA&list=RDA_MjCqQoLLA&start_radio=1"
+                                                target="_blank">「Hey Jude」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=9x5WY_jmsko&list=RD9x5WY_jmsko&start_radio=1"
+                                                target="_blank">「Ob-La-Di,
+                                                Ob-La-Da」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Yjyj8qnqkYI&list=RDYjyj8qnqkYI&start_radio=1"
+                                                target="_blank">「A Hard Day's
+                                                Night」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=jenWdylTtzs&list=RDjenWdylTtzs&start_radio=1"
+                                                target="_blank">「I Want To Hold
+                                                Your Hand」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=aGPTfxdw_lw&list=RDaGPTfxdw_lw&start_radio=1"
+                                                target="_blank">「Lucy In The Sky
+                                                With Diamonds」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Man4Xw8Xypo&list=RDMan4Xw8Xypo&start_radio=1"
+                                                target="_blank">「Blackbird」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>The Queen</summary>
+                                <li><a href="https://www.youtube.com/watch?v=fJ9rUzIMcZQ&list=RDfJ9rUzIMcZQ&start_radio=1"
+                                                target="_blank">「Bohemian
+                                                Rhapsody」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=HgzGwKwLmgM&list=RDHgzGwKwLmgM&start_radio=1"
+                                                target="_blank">「Don't Stop Me
+                                                Now」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=2ZBtPf7FOoM&list=RD2ZBtPf7FOoM&start_radio=1"
+                                                target="_blank">「Killer
+                                                Queen」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=2bqm4gRY3mA&list=RD2bqm4gRY3mA&start_radio=1"
+                                                target="_blank">「Love Of My
+                                                Life」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=kijpcUv-b8M&list=RDkijpcUv-b8M&start_radio=1"
+                                                target="_blank">「Somebody To
+                                                Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=a01QQZyl-_I&list=RDa01QQZyl-_I&start_radio=1"
+                                                target="_blank">「Under
+                                                Pressure」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=azdwsXLmrHE&list=RDazdwsXLmrHE&start_radio=1"
+                                                target="_blank">「Radio Ga Ga」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=rY0WxgSXdEE&list=RDrY0WxgSXdEE&start_radio=1"
+                                                target="_blank">「Another One
+                                                Bites the Dust」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=-tJYN-eG1zk&list=RD-tJYN-eG1zk&start_radio=1"
+                                                target="_blank">「We Will Rock
+                                                You」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=04854XqcfCY&list=RD04854XqcfCY&start_radio=1"
+                                                target="_blank">「We Are The
+                                                Champions」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Fna56a_r41s&list=RDFna56a_r41s&start_radio=1"
+                                                target="_blank">「I Was Born To
+                                                Love You」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=WUOtCLOXgm8&list=RDWUOtCLOXgm8&start_radio=1"
+                                                target="_blank">「I Want to Break
+                                                Free」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=N2qk6VZokx0&list=RDEMbHaAxpOZhcVmmF6I3y0siA&index=3"
+                                                target="_blank">「Good
+                                                Old-Fashioned Lover Boy」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=kijpcUv-b8M&list=RDEMbHaAxpOZhcVmmF6I3y0siA&index=18"
+                                                target="_blank">「Somebody
+                                                To Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ivbO3s1udic&list=RDEMbHaAxpOZhcVmmF6I3y0siA&index=37"
+                                                target="_blank">「Too Much
+                                                Love Will Kill You」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=2ZBtPf7FOoM" target="_blank">「Killer
+                                                Queen」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>Jimi Hendrix</summary>
+                                <li><a href="https://www.youtube.com/watch?v=qFfnlYbFEiE&list=RDqFfnlYbFEiE&start_radio=1"
+                                                target="_blank">「Voodoo Child
+                                                (Slight Return) (Live In Maui, 1970)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=35luFxHO5E0&list=RD35luFxHO5E0&start_radio=1"
+                                                target="_blank">「Little Wing」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=cJunCsrhJjg&list=RDcJunCsrhJjg&start_radio=1"
+                                                target="_blank">「Purple Haze」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>Def Leppard</summary>
+                                <li><a href="https://www.youtube.com/watch?v=0UIB9Y4OFPs&list=RD0UIB9Y4OFPs&start_radio=1"
+                                                target="_blank">「Pour Some Sugar
+                                                On Me」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Eric Johnson</summary>
+                                <li><a href="https://www.youtube.com/watch?v=5Nd7EZ3k39s&list=RD5Nd7EZ3k39s&start_radio=1"
+                                                target="_blank">「Cliffs Of
+                                                Dover」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Gc-AAjcvzEA&list=RDGc-AAjcvzEA&start_radio=1"
+                                                target="_blank">「Manhattan」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=CPqCt8-ekdw&list=RDCPqCt8-ekdw&start_radio=1"
+                                                target="_blank">「Forty Mile
+                                                Town」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=qE-5BDO01VI&list=RDqE-5BDO01VI&start_radio=1"
+                                                target="_blank">「Desert Rose」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=wPcUsbQQ7IY&list=RDwPcUsbQQ7IY&start_radio=1"
+                                                target="_blank">「Trademark」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=XtMCZbIRgvY&list=RDXtMCZbIRgvY&start_radio=1"
+                                                target="_blank">「Soulful
+                                                Terrain」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Dream Theater</summary>
+                                <li><a href="https://www.youtube.com/watch?v=cHqi2hoAXYQ&list=PL6ogdCG3tAWj6nsO2r1j7r-Ea2BaC6dA7"
+                                                target="_blank">「Pull Me
+                                                Under」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=OfM7_BHzpKQ&list=PL6ogdCG3tAWj6nsO2r1j7r-Ea2BaC6dA7&index=2"
+                                                target="_blank">「Another
+                                                Day」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=YM-4ye422Jo&list=PL6ogdCG3tAWj6nsO2r1j7r-Ea2BaC6dA7&index=3"
+                                                target="_blank">「Take
+                                                the Time」</a></li>
+                                <li><a href="https://youtu.be/fULE6VNAxiU?si=vDwJqc5I4YWGpjrD"
+                                                target="_blank">「Surrounded」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=IqqRx77T4Vo&list=PL6ogdCG3tAWj6nsO2r1j7r-Ea2BaC6dA7&index=5"
+                                                target="_blank">「Metropolis
+                                                - Part I: "The Miracle and the Sleeper"」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=WqSXhynkz7g&list=PL6ogdCG3tAWj6nsO2r1j7r-Ea2BaC6dA7&index=6"
+                                                target="_blank">「Under
+                                                a Glass Moon」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=YaNxroBFWBU&list=PL6ogdCG3tAWj6nsO2r1j7r-Ea2BaC6dA7&index=7"
+                                                target="_blank">「Wait
+                                                for Sleep」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=hA_MqPRvsJc&list=PL6ogdCG3tAWj6nsO2r1j7r-Ea2BaC6dA7&index=8"
+                                                target="_blank">「Learning
+                                                to Live」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ZvYuTc2zW5c&list=PL8cZ4VKxosU4Gg3DYFRDSKa-KjgwimKl-&index=6"
+                                                target="_blank">「Endless
+                                                Sacrifice」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=RgAc7ekYmVA&list=PL8cZ4VKxosU4Gg3DYFRDSKa-KjgwimKl-&index=7"
+                                                target="_blank">「The
+                                                Root of All Evil」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=GqHSrJ2mLo0&list=PL8cZ4VKxosU4Gg3DYFRDSKa-KjgwimKl-&index=3"
+                                                target="_blank">「Home」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=Xs49-oKBIaY&list=PL8cZ4VKxosU4Gg3DYFRDSKa-KjgwimKl-&index=5"
+                                                target="_blank">「As
+                                                I Am」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Guthrie Govan</summary>
+                                <li><a href="https://www.youtube.com/watch?v=HGR9wyJfBlw&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK"
+                                                target="_blank">「Waves」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=Jv-fcUPOqOw&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=2"
+                                                target="_blank">「Erotic
+                                                Cakes」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=QRMwO08lPuI&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=3"
+                                                target="_blank">「Wonderful
+                                                Slippery Thing」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Pc-EDSAPHlM&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=4"
+                                                target="_blank">「Ner
+                                                Ner」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ejNnJrUwBwg&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=5"
+                                                target="_blank">「Fives」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=ivCy6WUkIvg&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=6"
+                                                target="_blank">「Uncle
+                                                Skunk」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=tVAC6eye350&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=7"
+                                                target="_blank">「Sevens」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=2iO-s8Tpe2Y&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=8"
+                                                target="_blank">「Eric」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=FEBiAtqXEn0&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=9"
+                                                target="_blank">「Slidey
+                                                Boy」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zxQiQLLWCoA&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=10"
+                                                target="_blank">「Rhode
+                                                Island Shred」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Ftm2v4VRI-Q&list=PLOjtD3Gb8M35dlNvsEPqAO3ObGoGfolzK&index=11"
+                                                target="_blank">「Hangover」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=R2llLs4D5PA&list=PLX5y5Bb78BIrbnyfpjFOzxDiB9p8ZR79v&index=2"
+                                                target="_blank">「Remember
+                                                When」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=J503OvHWKko&list=PLX5y5Bb78BIrbnyfpjFOzxDiB9p8ZR79v&index=5"
+                                                target="_blank">「Bullet
+                                                Blues」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=WEubiUaDq0o&list=PLX5y5Bb78BIrbnyfpjFOzxDiB9p8ZR79v&index=6"
+                                                target="_blank">「Funky
+                                                Blues」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=71izserFcek&list=PLX5y5Bb78BIrbnyfpjFOzxDiB9p8ZR79v&index=7"
+                                                target="_blank">「Orange
+                                                Jam」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Kpb8x0fIAWI&list=PLX5y5Bb78BIrbnyfpjFOzxDiB9p8ZR79v&index=16"
+                                                target="_blank">「Drivin'
+                                                Blues」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Alex Hutchings</summary>
+                                <li><a href="https://www.youtube.com/watch?v=Pznzcvh_XYA&list=RDPznzcvh_XYA&start_radio=1"
+                                                target="_blank">「Feeling
+                                                Fine」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=9I0kjUWJaII&list=RD9I0kjUWJaII&start_radio=1"
+                                                target="_blank">「Happy as
+                                                Larry」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=aRTD12fl6Mo&list=RDaRTD12fl6Mo&start_radio=1"
+                                                target="_blank">「Room 335 (Larry
+                                                Carlton Cover)(ft.Jess Lewis)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=8nJYZSrufjM&list=RDEMdjczQT0-mKoler3YYCn4ZA&start_radio=1&rv=aRTD12fl6Mo"
+                                                target="_blank">「To
+                                                Cry from Joy」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=RMFC7TI9Ujw&list=RDRMFC7TI9Ujw&start_radio=1"
+                                                target="_blank">「ITS ALL
+                                                GOOD」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=FUlnPoWnKKI&list=RDFUlnPoWnKKI&start_radio=1"
+                                                target="_blank">「Storm Rider」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=zqU680ue2Fg&list=RDzqU680ue2Fg&start_radio=1"
+                                                target="_blank">「Misty (Live in
+                                                Bangkok 2011)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=-M7rJjPQJP4&list=RD-M7rJjPQJP4&start_radio=1"
+                                                target="_blank">「Funky Strut」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=19zfs3-5GrE&list=RD19zfs3-5GrE&start_radio=1"
+                                                target="_blank">「Night Train」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=z_-W36goLzc&list=RDz_-W36goLzc&start_radio=1"
+                                                target="_blank">「Beyond the
+                                                Quay」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=7ZGjMPiKjlg&list=RD7ZGjMPiKjlg&start_radio=1"
+                                                target="_blank">「JUST
+                                                CRUISING」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=DkgPQxSQPGY&list=RDDkgPQxSQPGY&start_radio=1"
+                                                target="_blank">「MIDNIGHT
+                                                BLUES」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=M6SJjH-Bdvs&list=RDM6SJjH-Bdvs&start_radio=1"
+                                                target="_blank">「SUMMER OF
+                                                LOVE」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=et5EwhNWoO0&list=RDet5EwhNWoO0&start_radio=1"
+                                                target="_blank">「ICE COLD」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=FM0db1VF_aw&list=RDFM0db1VF_aw&start_radio=1"
+                                                target="_blank">「THE DREAM」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=on0ClMQrB4M" target="_blank">「FEEL THE
+                                                VIBE」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>Jeff Beck</summary>
+                                <li><a href="https://www.youtube.com/watch?v=VC02wGj5gPw&list=RDVC02wGj5gPw&start_radio=1"
+                                                target="_blank">「Cause We've
+                                                Ended As Lovers (LIVE AT RONNIE SCOTT'S 2007)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=u6jHlW414sQ&list=RDu6jHlW414sQ&start_radio=1"
+                                                target="_blank">「Freeway Jam」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=LzJ2WA-ubMM&list=RDLzJ2WA-ubMM&start_radio=1"
+                                                target="_blank">「You Know What I
+                                                Mean」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Cj34YYUG9Dc&list=OLAK5uy_m4RIkO4KeNSHtAFD13dMT_ydhSJVb73Bc&index=4"
+                                                target="_blank">「Air
+                                                Blower」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=TZlFTbvfKPE&list=PLCF3F12F48B9F5EFD"
+                                                target="_blank">「She's A Woman (Live)」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=d4mxUNTRF40&list=PLCF3F12F48B9F5EFD&index=4"
+                                                target="_blank">「Situation」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=lhrsDEnUlJM&list=PLCF3F12F48B9F5EFD&index=5"
+                                                target="_blank">「Definitely
+                                                Maybe」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=gw9g7hlPytQ&list=PLCF3F12F48B9F5EFD&index=7"
+                                                target="_blank">「Two Rivers」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>Bee Gees</summary>
+                                <li><a href="https://www.youtube.com/watch?v=XpqqjU7u5Yc&list=RDXpqqjU7u5Yc&start_radio=1"
+                                                target="_blank">「How Deep Is Your Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=nREV8bQJ1MA&list=RDnREV8bQJ1MA&start_radio=1"
+                                                target="_blank">「Too Much Heaven」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=I_izvAbhExY&list=RDI_izvAbhExY&start_radio=1"
+                                                target="_blank">「Stayin' Alive」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=SkypZuY6ZvA&list=RDSkypZuY6ZvA&start_radio=1"
+                                                target="_blank">「Night Fever」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=uQ9_MwZIaoc&list=RDuQ9_MwZIaoc&start_radio=1"
+                                                target="_blank">「More Than A Woman」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=DFMQTKnTMAA&list=RDDFMQTKnTMAA&start_radio=1"
+                                                target="_blank">「Alone」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Oasis</summary>
+                                <li><a href="https://www.youtube.com/watch?v=r8OipmKFDeM&list=RDr8OipmKFDeM&start_radio=1"
+                                                target="_blank">「Don't Look Back
+                                                In Anger」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=6hzrDeceEKc&list=RDr8OipmKFDeM&index=3"
+                                                target="_blank">「Wonderwall」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=tI-5uv4wryI&list=RDr8OipmKFDeM&index=5"
+                                                target="_blank">「Champagne
+                                                Supernova」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=maTP315XZCQ&list=RDr8OipmKFDeM&index=6"
+                                                target="_blank">「Stand By Me」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=i_2mWhfOhGU&list=RDr8OipmKFDeM&index=7"
+                                                target="_blank">「Live Forever」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=EHfx9LXzxpw&list=RDr8OipmKFDeM&index=9"
+                                                target="_blank">「Whatever」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=BJKpUH2kJQg&list=RDr8OipmKFDeM&index=16"
+                                                target="_blank">「Supersonic」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=SaeLKhRnkhQ&list=RDr8OipmKFDeM&index=17"
+                                                target="_blank">「Cigarettes & Alcohol」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Sticky Fingers</summary>
+                                <li><a href="https://www.youtube.com/watch?v=zzHouyi6t4g&list=RDEMhaMKUeGC2nvOw4Yj38RMkQ&start_radio=1"
+                                                target="_blank">「Cyclone (The Village Sessions)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=MkRQ-P2KCSs&list=RDEMhaMKUeGC2nvOw4Yj38RMkQ&index=2"
+                                                target="_blank">「A Love Letter From Me To You (The Village
+                                                Sessions)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Xvw_FJBHakE&list=RDEMhaMKUeGC2nvOw4Yj38RMkQ&index=3"
+                                                target="_blank">「Kiss The Breeze (Live & acoustic)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=TETVNH3k8Ag&list=RDEMhaMKUeGC2nvOw4Yj38RMkQ&index=4"
+                                                target="_blank">「AUSTRALIA STREET」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=XZm3TKMZXJ4&list=RDEMhaMKUeGC2nvOw4Yj38RMkQ&index=14"
+                                                target="_blank">「Saves The Day」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=AoaxTvjrBGo&list=RDEMhaMKUeGC2nvOw4Yj38RMkQ&index=19"
+                                                target="_blank">「HAPPY ENDINGS」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=yMyz8xVp8-s&list=RDyMyz8xVp8-s&start_radio=1"
+                                                target="_blank">「LIQUORLIP LOADED GUN」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=MEiMnOr0-nM&list=RDMEiMnOr0-nM&start_radio=1"
+                                                target="_blank">「COOL & CALM」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=hKX9rEEgb0I&list=RDhKX9rEEgb0I&start_radio=1"
+                                                target="_blank">「HOW TO FLY」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=T2R1LhxfPDM&list=RDT2R1LhxfPDM&start_radio=1"
+                                                target="_blank">「Bootleg Rascal」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Grover Washington Jr.</summary>
+                                <li><a href="https://www.youtube.com/watch?v=gelwwYuYGn0&list=PLX6-mqvhAmjR4aUZcBi7N9TDfKqgsQYab&index=5"
+                                                target="_blank">「Just the Two of Us」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=wPH1IuMtFGc&list=PLX6-mqvhAmjR4aUZcBi7N9TDfKqgsQYab&index=1"
+                                                target="_blank">「Winelight」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=GF97EeXmahM&list=PLX6-mqvhAmjR4aUZcBi7N9TDfKqgsQYab&index=2"
+                                                target="_blank">「Let It Flow (For "DR. J")」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=KZTJGFvRGiU&list=PLX6-mqvhAmjR4aUZcBi7N9TDfKqgsQYab&index=3"
+                                                target="_blank">「In the Name of Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=QNNDGvdwhGM&list=PLX6-mqvhAmjR4aUZcBi7N9TDfKqgsQYab&index=4"
+                                                target="_blank">「Take Me There」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=vLv2tua4i-U&list=PLX6-mqvhAmjR4aUZcBi7N9TDfKqgsQYab&index=6"
+                                                target="_blank">「Make Me a Memory」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=aaRNWv0-564&list=RDaaRNWv0-564&start_radio=1"
+                                                target="_blank">「East River Drive」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=4mEizx3CfI0&list=RD4mEizx3CfI0&start_radio=1"
+                                                target="_blank">「Come Morning」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Led Zeppelin</summary>
+                                <li><a href="https://www.youtube.com/watch?v=y8OtzJtp-EM&list=RDy8OtzJtp-EM&start_radio=1"
+                                                target="_blank">「Immigrant Song」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=RCN6eRVav5k&list=RDRCN6eRVav5k&start_radio=1"
+                                                target="_blank">「Rock and Roll」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=yBuub4Xe1mw&list=RDyBuub4Xe1mw&start_radio=1"
+                                                target="_blank">「Black Dog」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=oaSk5vnAVJ8&list=RDoaSk5vnAVJ8&start_radio=1"
+                                                target="_blank">「Whole Lotta Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=tzVJPgCn-Z8&list=RDtzVJPgCn-Z8&start_radio=1"
+                                                target="_blank">「Kashmir」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=X791IzOwt3Q&list=RDX791IzOwt3Q&start_radio=1"
+                                                target="_blank">「Stairway to Heaven」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=dZitPJMh60A&list=RDdZitPJMh60A&start_radio=1"
+                                                target="_blank">「Babe I'm Gonna Leave You」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>U2</summary>
+                                <li><a href="https://www.youtube.com/watch?v=ujNeHIo7oTE&list=RDujNeHIo7oTE&start_radio=1"
+                                                target="_blank">「With Or Without You」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=SJLGeXWouE0&list=PL0n75a7HekRJneQyEbIbJOSWo1ChCubr3&index=4"
+                                                target="_blank">「Sunday Bloody Sunday」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ZpDQJnI4OhU&start_radio=1"
+                                                target="_blank">「One」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=co6WMzDOh1o&start_radio=1"
+                                                target="_blank">「Beautiful Day」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>AC/DC</summary>
+                                <li><a href="https://www.youtube.com/watch?v=pAgnJDJN4VA&list=RDpAgnJDJN4VA&start_radio=1"
+                                                target="_blank">「Back In Black」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=l482T0yNkeo&start_radio=1"
+                                                target="_blank">「Highway
+                                                to Hell」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=etAIpkdhU9Q&start_radio=1"
+                                                target="_blank">「Hells
+                                                Bells」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=xRQnJyP77tY&start_radio=1"
+                                                target="_blank">「Shoot
+                                                To Thrill」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=NhsK5WExrnE&start_radio=1"
+                                                target="_blank">「T.N.T.」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=v2AC41dglnM&list=RDv2AC41dglnM&start_radio=1"
+                                                target="_blank">「Thunderstruck」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Lo2qQmj0_h4&list=RDLo2qQmj0_h4&start_radio=1"
+                                                target="_blank">「You Shook Me All Night Long」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Gary Moore</summary>
+                                <li><a href="https://www.youtube.com/watch?v=8HgpUuItyZE&start_radio=1"
+                                                target="_blank">「Still
+                                                Got The Blues」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=98eIW6CN62k&list=RD98eIW6CN62k&start_radio=1"
+                                                target="_blank">「Parisienne
+                                                Walkways (Live At Royal Albert Hall, London / 1993)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=SWhAf4I5gyI&list=RDSWhAf4I5gyI&start_radio=1"
+                                                target="_blank">「The Loner」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=9shFDK_mVFA&list=RD9shFDK_mVFA&start_radio=1"
+                                                target="_blank">「The Messiah Will
+                                                Come Again」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=uLGJPh6Mmd4&list=RDuLGJPh6Mmd4&start_radio=1"
+                                                target="_blank">「Midnight
+                                                Blues」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=znzZxHfZwSY&list=RDznzZxHfZwSY&start_radio=1"
+                                                target="_blank">「All Your
+                                                Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=YjMEMK9gx2I&list=RDYjMEMK9gx2I&start_radio=1"
+                                                target="_blank">「Walking By
+                                                Myself」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=6jTJEo7knWQ&list=RD6jTJEo7knWQ&start_radio=1"
+                                                target="_blank">「That Kind Of
+                                                Woman」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zsR-6bunsbI&list=RDzsR-6bunsbI&start_radio=1"
+                                                target="_blank">「Wild Frontier
+                                                (1987)」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Bon Jovi</summary>
+                                <li><a href="https://www.youtube.com/watch?v=lDK9QqIzhwk&list=RDlDK9QqIzhwk&start_radio=1"
+                                                target="_blank">「Livin' On A
+                                                Prayer」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=KrZHPOeOxQQ&list=RDKrZHPOeOxQQ&start_radio=1"
+                                                target="_blank">「You Give Love A
+                                                Bad Name」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=vx2u5uUu3DE&list=RDvx2u5uUu3DE&start_radio=1"
+                                                target="_blank">「It's My
+                                                Life」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=9BMwcO6_hyA&list=RD9BMwcO6_hyA&start_radio=1"
+                                                target="_blank">「Always」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=NvR60Wg9R7Q&list=RDNvR60Wg9R7Q&start_radio=1"
+                                                target="_blank">「Bed Of
+                                                Roses」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=SRvCvsRp5ho&list=RDSRvCvsRp5ho&start_radio=1"
+                                                target="_blank">「Wanted Dead Or
+                                                Alive」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=uCg2BoKiuOM&list=RDuCg2BoKiuOM&start_radio=1"
+                                                target="_blank">「Have A Nice
+                                                Day」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=9BMwcO6_hyA&list=RD9BMwcO6_hyA&start_radio=1"
+                                                target="_blank">「Always」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>George Benson</summary>
+                                <li><a href="https://www.youtube.com/watch?v=p8fsj7oBrFo&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=2"
+                                                target="_blank">「Tenderly」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=U_UyUJomspA&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=2"
+                                                target="_blank">「I
+                                                Want To Hold Your Hand」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=dt4mpnlxIV0&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=3"
+                                                target="_blank">「My
+                                                Cherie Amour」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=qFTJjZs31nw&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=4"
+                                                target="_blank">「Naima」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=xJgKVH_aBuE&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=5"
+                                                target="_blank">「Tequila」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=j-K-4cqNMpU&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=6"
+                                                target="_blank">「Don't
+                                                Know Why」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=qHBYABq49yA&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=7"
+                                                target="_blank">「The
+                                                Lady In My Life」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=mC2lnq7JJRY&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=8"
+                                                target="_blank">「My
+                                                One And Only Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=aP7JyL_f-Sw&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=9"
+                                                target="_blank">「Paper
+                                                Moon」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zAFu2JoBZGI&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=10"
+                                                target="_blank">「Danny
+                                                Boy」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=r9UXwO4k0bY&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=11"
+                                                target="_blank">「Since
+                                                I Fell For You」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=jcFNuAIHKGU&list=OLAK5uy_kuymmBcRHArYxRcxSZyhLoG4mc9cAxQt4&index=12"
+                                                target="_blank">「Fingerlero」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=5yC4YdyQwAw&list=RD5yC4YdyQwAw&start_radio=1"
+                                                target="_blank">「Kisses in the
+                                                Moonlight」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=f1De87ETXwo&list=RDf1De87ETXwo&start_radio=1"
+                                                target="_blank">「Nothing's Gonna
+                                                Change My Love for You」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Omnpu8mzX4c&list=RDOmnpu8mzX4c&start_radio=1"
+                                                target="_blank">「Give Me the
+                                                Night」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=G1QjyskJ9jw&list=RDG1QjyskJ9jw&start_radio=1"
+                                                target="_blank">「Breezin'」</a>
+                                </li>
+                        </details>
+
+                        <details>
+                                <summary>Kenny G</summary>
+                                <li><a href="https://www.youtube.com/watch?v=447yaU_4DF8&start_radio=1"
+                                                target="_blank">「The
+                                                Moment」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=QN2RnjFHmNY&start_radio=1"
+                                                target="_blank">「Songbird」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=svySH3drYFs&start_radio=1"
+                                                target="_blank">「Going
+                                                Home (Live)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=oHONFub5MPM&start_radio=1"
+                                                target="_blank">「Sentimental」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=H44WaTV7KrQ&start_radio=1"
+                                                target="_blank">「My
+                                                Heart Will Go On」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=5DkLTV0GccY&start_radio=1"
+                                                target="_blank">「Silhouette」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=OOO4ROO_sPM&list=RDOOO4ROO_sPM&start_radio=1"
+                                                target="_blank">「Forever In Love」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Norah Jones</summary>
+                                <li><a href="https://www.youtube.com/watch?v=GtOcxj3NDBI&list=PLk3UqAKXg6eug5BItpmQ8zyHrxzH0rWl9&index=1"
+                                                target="_blank">「Don't Know Why」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=mvLDrx3YQ4Q&list=PLk3UqAKXg6eug5BItpmQ8zyHrxzH0rWl9&index=5"
+                                                target="_blank">「Come Away With Me」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=z17dLepWyp8&list=PLk3UqAKXg6eug5BItpmQ8zyHrxzH0rWl9&index=3"
+                                                target="_blank">「Cold Cold Heart」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=jlJX_9FMbp8&list=PLk3UqAKXg6eug5BItpmQ8zyHrxzH0rWl9&index=6"
+                                                target="_blank">「Shoot The Moon」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=5njC9Bv955E&list=PLk3UqAKXg6eug5BItpmQ8zyHrxzH0rWl9&index=8"
+                                                target="_blank">「Lonestar」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=G2tEWFck_c0&list=PLk3UqAKXg6eug5BItpmQ8zyHrxzH0rWl9&index=9"
+                                                target="_blank">「I've Got To See You Again」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Ozzy Osbourne</summary>
+                                <li><a href="https://www.youtube.com/watch?v=G3LvhdFEOqs&list=RDG3LvhdFEOqs&start_radio=1"
+                                                target="_blank">「Mr. Crowley 1981」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Ui79Uf817YA&list=RDUi79Uf817YA&start_radio=1"
+                                                target="_blank">「Crazy Train Live in 1981」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=pnhTPeKijdQ&list=RDpnhTPeKijdQ&start_radio=1"
+                                                target="_blank">「Goodbye to Romance」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>REO Speedwagon</summary>
+                                <li><a href="https://www.youtube.com/watch?v=zpOULjyy-n8&list=RDzpOULjyy-n8&start_radio=1"
+                                                target="_blank">「Can't Fight This Feeling」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=wJzNZ1c5C9c&list=RDwJzNZ1c5C9c&start_radio=1"
+                                                target="_blank">「Keep on Loving You」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=t7Csc6l4QLs&list=PLLkyIDIYoOXp8YmjCNYvBNbxv5STQr2S4&index=3"
+                                                target="_blank">「Take It On the Run」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=yoifvqKhfp0&list=RDyoifvqKhfp0&start_radio=1"
+                                                target="_blank">「In Your Letter」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Santana</summary>
+                                <li><a href="https://www.youtube.com/watch?v=6Whgn_iE5uc&list=RD6Whgn_iE5uc&start_radio=1"
+                                                target="_blank">「Smooth」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=nPLV7lGbmT4&list=RDnPLV7lGbmT4&start_radio=1"
+                                                target="_blank">「Maria Maria」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=t6omUxqhG78&start_radio=1"
+                                                target="_blank">「Corazon
+                                                Espinado」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=BlW8rblRbMw&list=RDBlW8rblRbMw&start_radio=1"
+                                                target="_blank">「Europa」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Andy Timmons</summary>
+                                <li><a href="https://www.youtube.com/watch?v=JIl3V9SdNKY&list=RDJIl3V9SdNKY&start_radio=1"
+                                                target="_blank">「Electric
+                                                Gypsy」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=D-MuEj5tc64&list=RDD-MuEj5tc64&start_radio=1"
+                                                target="_blank">「Cry for You」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=yYN3GMo5wX0&list=RDyYN3GMo5wX0&start_radio=1"
+                                                target="_blank">「Official Bootleg
+                                                - Cry For You (*Best Quality Version*)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zvLxjKUqGdo&list=RDzvLxjKUqGdo&start_radio=1"
+                                                target="_blank">「A Night to
+                                                Remember」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=mlygg7g9mlA&list=PLF5iYb-c-OFlTVuubLX-6clFZF6C7Ushi&index=6"
+                                                target="_blank">「Super
+                                                70s」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Pantera</summary>
+                                <li><a href="https://www.youtube.com/watch?v=AkFqg5wAuFk&start_radio=1"
+                                                target="_blank">「Walk」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=i97OkCXwotE&start_radio=1"
+                                                target="_blank">「Cowboys
+                                                From Hell」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Richie Kotzen</summary>
+                                <li><a href="https://www.youtube.com/watch?v=sa7DqjBhxxY&list=RDsa7DqjBhxxY&start_radio=1"
+                                                target="_blank">「High (Live in Sao Paulo)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=14aNUK9rn04&list=RD14aNUK9rn04&start_radio=1"
+                                                target="_blank">「My Angel」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Metallica</summary>
+                                <li><a href="https://www.youtube.com/watch?v=tAGnKpE4NCI&start_radio=1"
+                                                target="_blank">「Nothing
+                                                Else Matters」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=CD-E-LDc384&start_radio=1"
+                                                target="_blank">「Enter
+                                                Sandman」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=E0ozmU9cJDg&list=RDE0ozmU9cJDg&start_radio=1"
+                                                target="_blank">「Master of Puppets」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=A8MO7fkZc5o&start_radio=1"
+                                                target="_blank">「Sad But
+                                                True」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=a_ITtP033RI&list=RDa_ITtP033RI&start_radio=1"
+                                                target="_blank">「Battery」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=B_HSa1dEL9s&list=RDB_HSa1dEL9s&start_radio=1"
+                                                target="_blank">「For Whom The Bell Tolls」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Helloween</summary>
+                                <li><a href="https://www.youtube.com/watch?v=u7ozEjfhcN0&list=RDu7ozEjfhcN0&start_radio=1"
+                                                target="_blank">「Future World」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Chuck Mangione</summary>
+                                <li><a href="https://www.youtube.com/watch?v=FExBwfQHXlE&start_radio=1"
+                                                target="_blank">「Feels
+                                                So Good」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=2-OKy-dO48E&list=RD2-OKy-dO48E&start_radio=1"
+                                                target="_blank">「Give It All You Got」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>George Duke Trio</summary>
+                                <li><a href="https://www.youtube.com/watch?v=uHFJ9qhR0VM&list=RDuHFJ9qhR0VM&start_radio=1"
+                                                target="_blank">「It's On (Live)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=NRC7GX2KvTc&list=RDNRC7GX2KvTc&start_radio=1"
+                                                target="_blank">「Rush Hour/Road Rage (Live)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=d6AHjroSkfM&list=RDd6AHjroSkfM&start_radio=1"
+                                                target="_blank">「Sweet Baby」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=8BFCtoWlrvE&list=RD8BFCtoWlrvE&start_radio=1"
+                                                target="_blank">「Brazilian Love Affair」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=-uv3AZlY128&list=RD-uv3AZlY128&start_radio=1"
+                                                target="_blank">「Born to Love You」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Greg Howe</summary>
+                                <li><a href="https://www.youtube.com/watch?v=edVbz_uXJd0" target="_blank">「Jammin' on
+                                                Sunny」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=z2nnZxkqgLU&start_radio=1"
+                                                target="_blank">「Tempest
+                                                Pulse」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=OSisohCWxaE&start_radio=1"
+                                                target="_blank">「What Do
+                                                We Know」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=EkD_VfuPNHA&start_radio=1"
+                                                target="_blank">「Be That
+                                                Man」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=-fZ_TcDspwc&start_radio=1"
+                                                target="_blank">「Jump
+                                                Start」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=VWZqKzRDIc0&list=OLAK5uy_kAGrrXSw9cP3YXUCFYR9N8ckczSb1lURU"
+                                                target="_blank">「Tilt」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=OFdyIxX5y_k&start_radio=1"
+                                                target="_blank">「Extraction」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zMKo3Zs9s7M&list=RDzMKo3Zs9s7M&start_radio=1"
+                                                target="_blank">「Throw Down」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Jack Thammarat</summary>
+                                <li><a href="https://www.youtube.com/watch?v=jznelLvmIfc" target="_blank">「Still On The
+                                                Way」</a>
+                                </li>
+                                <li><a href="https://www.youtube.com/watch?v=XP5UHCMlL7E&list=RDXP5UHCMlL7E&start_radio=1"
+                                                target="_blank">「Falling In Love Again」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=8FTryYf5MpY&list=RD8FTryYf5MpY&start_radio=1"
+                                                target="_blank">「On The Way」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=lWvIFHkbjfE" target="_blank">「Tokyo
+                                                Trip」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Green Day</summary>
+                                <li><a href="https://www.youtube.com/watch?v=r00ikilDxW4&list=RDr00ikilDxW4&start_radio=1"
+                                                target="_blank">「21 Guns」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=i8dh9gDzmz8&list=RDi8dh9gDzmz8&start_radio=1"
+                                                target="_blank">「When I Come Around」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=CnQ8N1KacJc&list=RDCnQ8N1KacJc&start_radio=1"
+                                                target="_blank">「Good Riddance (Time of Your Life)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Ee_uujKuJMI&list=RDEe_uujKuJMI&start_radio=1"
+                                                target="_blank">「American Idiot」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=xc1Uld0k4W4&list=RDxc1Uld0k4W4&start_radio=1"
+                                                target="_blank">「Waiting」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=FNKPYhXmzoE&list=OLAK5uy_moErjO5DD0FUSvcJ2St23Zfo0XvezasFM&rco=1"
+                                                target="_blank">「Jesus Of Suburbia」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=J0xe5DcnYSA&list=OLAK5uy_moErjO5DD0FUSvcJ2St23Zfo0XvezasFM&index=3"
+                                                target="_blank">「Holiday / Boulevard of Broken Dreams」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=RFjOiqTL8U4&list=OLAK5uy_moErjO5DD0FUSvcJ2St23Zfo0XvezasFM&index=4"
+                                                target="_blank">「Are We the Waiting / St. Jimmy」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=r1-YMsOUE2I&list=OLAK5uy_moErjO5DD0FUSvcJ2St23Zfo0XvezasFM&index=5"
+                                                target="_blank">「Give Me Novacaine / She's a Rebel」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zC-X3tLgXK0&list=OLAK5uy_moErjO5DD0FUSvcJ2St23Zfo0XvezasFM&index=6"
+                                                target="_blank">「Extraordinary Girl / Letterbomb」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ulRXvH8VOl8&list=OLAK5uy_moErjO5DD0FUSvcJ2St23Zfo0XvezasFM&index=7"
+                                                target="_blank">「Wake Me up When September Ends」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=KevdP2uJOZ0&list=OLAK5uy_moErjO5DD0FUSvcJ2St23Zfo0XvezasFM&index=8"
+                                                target="_blank">「Homecoming」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=tF9xovpVA04&list=OLAK5uy_moErjO5DD0FUSvcJ2St23Zfo0XvezasFM&index=9"
+                                                target="_blank">「Whatsername」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=9IclmVdWNbI&list=RD9IclmVdWNbI&start_radio=1"
+                                                target="_blank">「Know Your Enemy」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=Qp-XXRAZaAw&list=PL81_CtYCym29fZ2TwVXjyEspKzL47LOxL&index=2"
+                                                target="_blank">「21st Century Breakdown」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=xg_Y7Or_hWM&list=PL81_CtYCym29fZ2TwVXjyEspKzL47LOxL&index=7"
+                                                target="_blank">「Last Night on Earth」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=3Q4OtBeS1S0&list=PL81_CtYCym29fZ2TwVXjyEspKzL47LOxL&index=13"
+                                                target="_blank">「Restless Heart Syndrome」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=9qhXs0pkmEw&list=PL81_CtYCym29fZ2TwVXjyEspKzL47LOxL&index=18"
+                                                target="_blank">「See the Light」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Muse</summary>
+                                <li><a href="https://www.youtube.com/watch?v=CLE7QvdQ5dk&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I"
+                                                target="_blank">「Knights of Cydonia」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=pMkzUV5IeO4&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=3"
+                                                target="_blank">「Hysteria」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=fq_5Zcr-JxY&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=4"
+                                                target="_blank">「Supermassive Black Hole」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=tWU-NWrqTQw&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=5"
+                                                target="_blank">「Map of the Problematique」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=tq1ZTBOBm4M&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=6"
+                                                target="_blank">「Butterflies and Hurricanes」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=-VVnGHePMWU&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=7"
+                                                target="_blank">「Invincible」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=rOXRYYynD-Q&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=8"
+                                                target="_blank">「Starlight」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=OofIDK_swAA&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=9"
+                                                target="_blank">「Time Is Running Out」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=aTr9kg1Ampk&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=10"
+                                                target="_blank">「New Born」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=EETaUNvjJpk&list=OLAK5uy_m0FDw8Y8YZRuVbSWZEZ5uAQ_LM5A7Qv4I&index=13"
+                                                target="_blank">「Stockholm Syndrome」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=MTvgnYGu9bg&list=RDMTvgnYGu9bg&start_radio=1"
+                                                target="_blank">「Neutron Star Collision」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=dbB-mICjkQM&list=RDdbB-mICjkQM&start_radio=1"
+                                                target="_blank">「Plug In Baby」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=w8KQmps-Sog&list=RDw8KQmps-Sog&start_radio=1"
+                                                target="_blank">「Uprising」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>The Sound Providers</summary>
+                                <li><a href="https://www.youtube.com/watch?v=5-nFZ5O6y1o&start_radio=1"
+                                                target="_blank">「The
+                                                Field」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=dpAQqR1IqbE&start_radio=1"
+                                                target="_blank">「Autumns
+                                                Evening Breeze」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=KVC0q3ACqLM&start_radio=1"
+                                                target="_blank">「Jazz At
+                                                The Cove」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=XM4Hnz8FmDk&list=OLAK5uy_nOOS9iAYXA-dlE-GZIc57C6mGwPSD1Mp0&index=3"
+                                                target="_blank">「For Old Time's Sake」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=DFOWUsIB5bY&list=OLAK5uy_nOOS9iAYXA-dlE-GZIc57C6mGwPSD1Mp0&index=4"
+                                                target="_blank">「Night Steps」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=7SdTpYQ870k&list=OLAK5uy_nOOS9iAYXA-dlE-GZIc57C6mGwPSD1Mp0&index=5"
+                                                target="_blank">「5 Minutes」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=wJXk5oCIXws&list=OLAK5uy_nOOS9iAYXA-dlE-GZIc57C6mGwPSD1Mp0&index=9"
+                                                target="_blank">「It's Gonna Bee (Alright)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=cflycFwr0WA&list=OLAK5uy_nOOS9iAYXA-dlE-GZIc57C6mGwPSD1Mp0&index=15"
+                                                target="_blank">「Pacific Vibrations」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=yelAuU5FdnE&list=OLAK5uy_nOOS9iAYXA-dlE-GZIc57C6mGwPSD1Mp0&index=17"
+                                                target="_blank">「Braggin & Boasting (feat. Little Brother)」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Jeff Bernat</summary>
+                                <li><a href="https://www.youtube.com/watch?v=Vvk-H5wP0Iw&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=2"
+                                                target="_blank">「Cool Girls」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=eMoOFTS5IVI&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=3"
+                                                target="_blank">「Just Vibe」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=SyCM3Av0D1o&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=4"
+                                                target="_blank">「Doesn`t Matter」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=KACXxQKb7Nw&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=5"
+                                                target="_blank">「My Dear」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=HoNNW9IQLvk&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=6"
+                                                target="_blank">「Ms. Seductive」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=If-MTxbJz8E&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=7"
+                                                target="_blank">「Girl At The Coffee Shop」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=K9L9N5OyexQ&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=8"
+                                                target="_blank">「If You Wonder」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=p37XOzXZItE&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=9"
+                                                target="_blank">「Call You Mine」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=lBKwGV6Mauo&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=10"
+                                                target="_blank">「Groovin`」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=lACvu3Pu2ws&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=11"
+                                                target="_blank">「Moonlight Chemistry」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=2Bo8kIhMUuY&list=OLAK5uy_mN-SAWzfRcPSqrkhk5dUjlsWMNCEuDqBg&index=12"
+                                                target="_blank">「With Love」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=VxydLIuqucw&list=RDVxydLIuqucw&start_radio=1"
+                                                target="_blank">「Pillow Talk」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Billy Joel</summary>
+                                <li><a href="https://www.youtube.com/watch?v=SuFScoO4tb0&list=RDSuFScoO4tb0&start_radio=1"
+                                                target="_blank">「Honesty」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=gxEPV4kolz0&list=RDgxEPV4kolz0&start_radio=1"
+                                                target="_blank">「Piano Man」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=wccRif2DaGs&list=RDwccRif2DaGs&start_radio=1"
+                                                target="_blank">「Vienna」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=HaA3YZ6QdJU&list=RDHaA3YZ6QdJU&start_radio=1"
+                                                target="_blank">「Just the Way You Are」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=wlTOo5aVUxs&list=PLuOgWqa7KGbZq-fzRYfwY5JBq-D3f5zr5&index=5"
+                                                target="_blank">「New York State of Mind」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=BBJMkTTjBcE&list=PLuOgWqa7KGbZq-fzRYfwY5JBq-D3f5zr5&index=6"
+                                                target="_blank">「The Stranger」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=bpiYJVcjkMQ&list=PLuOgWqa7KGbZq-fzRYfwY5JBq-D3f5zr5&index=7"
+                                                target="_blank">「Scenes from an Italian Restaurant」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>中島美嘉</summary>
+                                <li><a href="https://www.youtube.com/watch?v=kzOa3z43eWg&list=RDkzOa3z43eWg&start_radio=1"
+                                                target="_blank">「流れ星」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=AabAbM_Lmuo&list=RDAabAbM_Lmuo&start_radio=1"
+                                                target="_blank">「僕が死のうと思ったのは」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=fcVHGZVCkDI&list=RDAabAbM_Lmuo&start_radio=1"
+                                                target="_blank">「雪の華」</a></li>
+                                <li><a href="" target="_blank">「」</a></li>
+                                <li><a href="" target="_blank">「」</a></li>
+                        </details>
+
+                        <details>
+                                <summary>Larry Carlton</summary>
+                                <li><a href="https://www.youtube.com/watch?v=PeXIWyhB4F8&start_radio=1"
+                                                target="_blank">「Room 335 (Long Version)」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=rEgtXG5o0JU&start_radio=1"
+                                                target="_blank">「Sleepwalk」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=QkqsZKUiMJ0&start_radio=1"
+                                                target="_blank">「Morning Magic」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=IrGfsDwcP10&start_radio=1"
+                                                target="_blank">「Nite Crawler」</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=96_GAYcGQ6M&start_radio=1"
+                                                target="_blank">「10:00 P.M.」</a></li>
+                        </details>
+                        <!--
+                <details>
+                        <summary></summary>
+                        <li><a href="" target="_blank">「」</a></li>
+                        <li><a href="" target="_blank">「」</a></li>
+                        <li><a href="" target="_blank">「」</a></li>
+                        <li><a href="" target="_blank">「」</a></li>
+                        <li><a href="" target="_blank">「」</a></li>
+                        <li><a href="" target="_blank">「」</a></li>
+                        <li><a href="" target="_blank">「」</a></li>
+                        <li><a href="" target="_blank">「」</a></li>
+                </details>
+-->
+                </details>
+        </nav>
+        <section>
+                <header>
+                        <details>
+                                <summary id="playlistMenu">「프로그래밍 공부 관련」</summary>
+                                <article>
+                                        <a href="../../../Programming/" target="_blank">・・・・・내 공부 자료</a>
+                                        <!-- 프로그래밍 공부 관련 똥글 작성 -->
+                                        <p>( 점진적으로 내용 업데이트 예정 ! )</p>
+                                </article>
+                        </details>
+                </header>
+                <footer>
+                        <h2>次の目標について</h2>
+                        <p>
+                                <!-- 프로그래밍 공부 관련 다음 목표에 대해 똥글 작성 -->
+                        </p>
+                </footer>
+        </section>
+
+        <aside>
+                <!-- details>summary+ul>li*5 타입 후 5 뒤에서 엔터하면 한번에 구현됨. -->
+                <details>
+                        <summary>好きな本</summary>
+                        <ul>
+                                <!-- 마찬가지로 li*5 타입 후 엔터 시 한 번에 구현됨. -->
+                                <li class="media">Zorba the Greek 「その男ゾルバ」<img src="Book images/その男ゾルバ.jpg" alt="">
+                                </li>
+                                <li class="media">L’insoutenable légèreté de l’être 「存在の耐えられない軽さ」<img
+                                                src="Book images/存在の耐えられない軽さ.jpg" alt=""></li>
+                                <li class="media">人間失格<img src="Book images/人間失格.jpg" alt=""></li>
+                                <li class="media">Преступление и наказание 「罪と罰」<img src="Book images/罪と罰.jpg" alt="">
+                                </li>
+                                <li class="media">Die Verwandlung 「変身」<img src="Book images/変身.jpg" alt=""></li>
+                                <li class="media">le rouge et le noir 「赤と黒」<img src="Book images/赤と黒.jpeg" alt=""></li>
+                        </ul>
+                </details>
+                <details>
+                        <summary>好きなお酒</summary>
+                        <ul>
+                                <li>
+                                        <details>
+                                                <summary>日本酒</summary>
+                                                <ul>
+                                                        <!-- li.alcohol*5>img  -->
+                                                        <li class="media">獺祭 純米大吟醸 45<img
+                                                                        src="images/日本酒/獺祭 純米大吟醸 45.png" alt=""></li>
+                                                        <li class="media">八海山 純米大吟醸 45<img
+                                                                        src="Images/日本酒/八海山 純米大吟醸 45.jpg" alt=""></li>
+                                                        <li class="media">十四代<img src="Images/日本酒/十四代.png" alt=""></li>
+                                                        <li class="media">久保田<img src="Images/日本酒/久保田.jpeg" alt=""></li>
+                                                        <li class="media">飛露喜<img src="Images/日本酒/飛露喜.jpg" alt=""></li>
+                                                        <li class="media">而今<img src="Images/日本酒/而今.jpg" alt=""></li>
+                                                        <li class="media">田酒 特別純米<img src="Images/日本酒/田酒 特別純米.jpg"
+                                                                        alt=""></li>
+                                                        <li class="media">黒龍<img src="Images/日本酒/黒龍.png" alt=""></li>
+                                                </ul>
+                                        </details>
+                                </li>
+                                <li>
+                                        <details>
+                                                <summary>Whisk(e)y & Gin</summary>
+                                                <ul>
+                                                        <li class="media">桜島 小みかん Jin<img
+                                                                        src="Images/Whiskey & Jin/桜島 小みかん Jin.png"
+                                                                        alt=""></li>
+                                                        <li class="media">白州 Bitterweet<img
+                                                                        src="Images/Whiskey & Jin/白州 Bittersweet Edition.png"
+                                                                        alt=""></li>
+                                                        <li class="media">Ardbeg Uigeadail<img
+                                                                        src="Images/Whiskey & Jin/Ardbeg Uigeadail.webp"
+                                                                        alt=""></li>
+                                                        <li class="media">GlenAllachie 15<img
+                                                                        src="Images/Whiskey & Jin/GlenAllachie 15.jpeg"
+                                                                        alt=""></li>
+                                                        <li class="media">Laphroaig 10, Sherie Oak Finish<img
+                                                                        src="Images/Whiskey & Jin/Laphroaig 10, Sherie Oak Finish.jpg"
+                                                                        alt=""></li>
+                                                        <!--
+                                                        <li class="media"><img src="" alt=""></li>
+                                                        <li class="media"><img src="" alt=""></li>
+                                                        <li class="media"><img src="" alt=""></li>
+                                                        -->
+                                                </ul>
+                                        </details>
+                                </li>
+                                <li>
+                                        <details>
+                                                <summary>Natural wine</summary>
+                                                <ul>
+                                                        <li class="media">Alexandre Bain, 「L. d'Ange 2018」<img
+                                                                        src="Images/Wine/Alexandre Bain, L. d'Ange 2018.webp"
+                                                                        alt=""></li>
+                                                        <li class="media">Alexandre Bain, 「La Levee 2018」<img
+                                                                        src="Images/Wine/Alexandre Bain, La Levee 2018.webp"
+                                                                        alt=""></li>
+                                                        <li class="media">La Sorga, 「Brutal 2020」<img
+                                                                        src="Images/Wine/La Sorga, Brutal 2020.png"
+                                                                        alt=""></li>
+                                                        <li class="media">La Sorga, 「Chatzen 2017」<img
+                                                                        src="Images/Wine/La Sorga, Chatzen 2017.png"
+                                                                        alt=""></li>
+                                                        <li class="media">La Sorga, 「Fier Heretique 2020」<img
+                                                                        src="Images/Wine/La Sorga, Fier Heretique 2020.png"
+                                                                        alt=""></li>
+                                                        <li class="media">La Sorga, 「Jackie 2021」<img
+                                                                        src="Images/Wine/La Sorga, Jackie 2021.png"
+                                                                        alt=""></li>
+                                                        <li class="media">La Sorga, 「JC 2019」<img
+                                                                        src="Images/Wine/La Sorga, JC 2019.png" alt="">
+                                                        </li>
+                                                        <li class="media">La Sorga, 「SM 2017」<img
+                                                                        src="Images/Wine/La Sorga, SM 2017.png" alt="">
+                                                        </li>
+                                                        <li class="media">Millesime Alice Beaufort, 「Le Petit Beaufort
+                                                                Brut」<img
+                                                                        src="Images/Wine/Le Petit Beaufort Millesime Alice Beaufort Brut.jpg.webp">
+                                                        </li>
+                                                        <li class="media">Montesissa Emilio, 「Bonissima 2020」<img
+                                                                        src="Images/Wine/Montesissa Emilio, Bonissima 2020.png">
+                                                        </li>
+                                                </ul>
+                                        </details>
+                                </li>
+                        </ul>
+                </details>
+        </aside>
+
+        <section>
+                <header>
+                        <details>
+                                <summary id="playlistMenu">「 일본어 공부 관련 」</summary>
+                                <ul class="logo">
+                                        <li><a href="https://www.yahoo.co.jp/" target="_blank"><img src="Images/YahooJP Logo.png"></a></li>
+                                        <li><a href="https://www3.nhk.or.jp/news/easy/" target="_blank"><img src="Images/NHK_logo.png"></a>
+                                        </li>
+                                        <li><a href="https://www.darakwon.co.kr/planner/e65905/"
+                                                        target="_blank"><img src="Images/다락원로고.jpg"></a></li>
+                                        <li><a href="https://papago.naver.com" target="_blank"><img src="Images/Naver_Papago_logo.png"></a></li>
+                                </ul>
+                        </details>
+                </header>
+                <footer>
+                        <h2>次の目標について</h2>
+                        <p>
+                                <!-- 프로그래밍 공부 관련 다음 목표에 대해 똥글 작성 -->
+                        </p>
+                </footer>
+        </section>
+
+        <footer>
+                <h3>「일본 취업 관련」</h3>
+                <h4>2514110190 김아린</h4>
+        </footer>
+</body>
+
+</html>

@@ -1,0 +1,300 @@
+잘 짠 프로그램
+
+- 실행이 되어야 함
+
+- 일단 결과를 내어놓고 세부사항 수정하는 방향이 합리적임.
+  복잡하건 간결하건 일단 실행시켜서 결과가 도출되어야 함.
+  최적화 / 세부사항 수정은 미리 달아놓은 '주석'을 활용.
+
+- 기본을 생략하고 싶으면 그 전에 기본기를 완전히 익혀라.
+
+- 자주 쓰는 주석의 템플릿을 미리 만들어둘 것.
+  자주 쓰는 주석의 템플릿이란 물론 회사나 집단에 따라 상이하게 나타날 것이다.
+  지금 학생으로서는 그것에 익숙해지게끔 연습을 해두는 것이 적절한 방향일 것.
+
+- 각 함수와 그 활용처 숙지. 함수 : API (Application Program Interface)
+
+
+- 입력 / 처리 / 출력 카테고리화를 예쁘게 하는 편이 좋음. by crunches
+
+- Platform 
+
+- Standard Input / Output 
+
+IDE's history
+
+- 메모장 + 컴파일러 별도 설치 -> Visual Studio
+- Turbo C + Boland C -> Dev C
+
+Dev C++
+
+#include <stdio.h>          h = header file, header file 뒤에는 ; 붙이지 않음.
+
+
+- int main()            int main(void)가 기본 폼.       입력
+{
+
+    return 0;   출력     return(0);이 기본 폼. 괄호는 생략가능.
+};          ;은 생략 가능
+
+
+- void main()     - 무취형 입력 (출력 함수 없이 출력 후 자동 종료)
+{
+
+
+}
+
+system("PAUSE")    - PAUSE 통상적으로 대문자로 씀
+
+/* 
+
+여러 줄 주석 
+
+*/
+
+// 한 줄 주석 
+
+; -> ' ; 이전까지가 하나의 명령어 묶음이구나 ' -> (run)
+
+
+
+표준 입출력 함수
+  표준 출력함수
+  - printf() : 화면(monitor)에 여러 종류의 자료를 출력
+               형식이 지정되어 있기 때문에 초짜가 쓰기 편함
+  - putchar() : 화면에 1개의 문자를 출력
+               
+  - puts() : 화면에 문자열을 출력 
+               
+
+  표준 입력함수
+  - scanf() : 키보드를 통해 여러 종류의 자료를 입력 받음  
+              형식이 지정되어 있기 때문에 초짜가 쓰기 편함
+  - getchar() : 키보드를 통해 1개의 문자를 입력 받음
+                
+  - gets() : 키보드를 통해 문자열을 입력 받음
+            
+            gets & puts에서의 s : string (문자열)
+            char : 문자 + 일부 정수
+
+  Access : '입력과 출력'을 의미.
+
+
+기본자료형 : 모든 프로그램에서 공통적으로 쓰이는 자료형.
+
+ * 숫자 - 정수 - 문자(char) & 정수(int) -> 운영체제마다 integer의 메모리 할당량이 상이함.
+        byte < short < int < long
+      
+      
+      - 실수 : float < double < decimal (데시멀은 기본 자료형은 아님)
+
+표쥰 입출력시 형식 지정에 관한 약속
+ : %~ 의 형식으로 표현하자.
+  ex） %f , %c ……
+       -> exceptional） %iではなく、 -> octal(%o), hexadecimal(%x or %0x), decimal(%d)
+
+      double : %lf (%d가 데시멀과 겹치기 때문에 float보다 크다고 long float으로 씀)
+      unsigned int : %u
+
+
+확장자료형 : 여러 기본자료형을 섞어쓰는 것 (모든 프로그램에서 쓰이진 않음)
+  1. 배열 : 동일한 기본자료형을 묶어둔 것
+    - int a; + int b; -> int a[2];
+      이 때 int a와 int b를 나타낼 때, a[0] 과 a[1] 이라고 나타냄.
+  
+  2. 구조체(struct) : 서로 다른 기본자료형을 묶어둔 것
+      ex）
+        - struct 새이름
+         {
+          int a;
+          float b;
+          char e;
+         }
+
+  3. 유니온(union) : 기억장소의 공유
+   -> 지금은 뒤지고 없음. (예전에 메모리 턱없이 부족할 때 쓰던 것)
+
+  4. 포인터(pointer) : 주소 연산이 가능한 자료형 (기억장소 뿐만 아니라 값도)
+                     c언어의 장점.
+      - * : 값을 표현 (value)
+      - & : 값이 저장될 주소 (address of the value)
+      - 다중 포인터 : ****……*******a 의 형태
+
+제어문자열とは？
+\n
+\t
+\b
+\"
+\'    ……………………
+
+------------------------------------------------------------------------------------
+
+C 언어로 코드를 작성할 때 자주 사용하는 "기본 골격"은 다음과 같은 형태
+
+
+#include <stdio.h> // 표준 입출력 라이브러리
+
+int main(void) {
+    // 코드 작성 공간
+    printf("Hello, world!\n");
+
+    return 0; // 프로그램 종료
+}
+
+  1. #include <stdio.h>
+  표준 입출력 함수(예: printf, scanf)를 사용하기 위한 헤더 파일을 포함.
+
+  2. nt main(void)
+  프로그램의 시작 지점. main 함수는 필수고, 보통 int형을 반환한다.
+  void는 매개변수가 없다는 뜻임.
+
+  3. { ... }
+  중괄호 {} 안에 프로그램 실행 로직을 작성.
+
+  4. printf(...)
+  화면에 출력하는 함수야. 문자열을 출력할 때 자주 씀.
+
+  5. return 0;
+  프로그램이 정상적으로 종료되었음을 운영체제에 알리는 역할.
+
+필요하다면 사용자 입력을 받는 기본 골격도 있다.
+
+#include <stdio.h>
+
+int main(void) {
+    int num;
+    printf("정수를 입력하세요: ");
+    scanf("%d", &num); // 사용자로부터 정수 입력 받기
+    printf("입력한 값: %d\n", num);
+
+    return 0;
+}
+
+템플릿 작성 시 형식
+
+Program: 프로그램 이름
+Author: 작성자 이름
+Date: 작성 날짜
+Description: 간단한 설명
+Revision History(changelog) : 수정사항
+  - Example below
+  - Change Log:
+    * [2025-04-12] Fixed: Prevented negative output in some cases.
+    * [2025-04-13] Feature: Added range input from user.
+    * [2025-04-14] Refactor: Improved RNG performance.
+(이건 Git 같은 버전관리툴을 쓰지 않을 때 특히 유용함.)
+
+
+Variable declaration → 변수 선언 (int num; 같은 것)
+Variable initialization → 변수 초기화 (int num = 0;)
+Input range → 입력 범위 (예: 1 ~ 100)
+Input example → 입력 예시 (예: 42)
+Output example → 출력 예시 (예: You entered: 42)
+
+전체 예시 -
+
+#include <stdio.h>
+
+int main(void) {
+    // Variable declaration
+    int num;
+
+    // Variable initialization
+    num = 0;
+
+    // Input range: Any valid integer (e.g., -1000 to 1000)
+
+    // Input example: 42
+    // Output example: You entered: 42
+
+    printf("Enter an integer: ");
+    scanf("%d", &num);
+
+    printf("You entered: %d\n", num);
+
+    return 0;
+}
+
+
+✅ 주요 C 표준 헤더 파일과 용도
+
+stdio.h	: 표준 입출력 함수 (printf, scanf, getchar, putchar 등)
+stdlib.h :	일반 유틸리티 함수 (malloc, free, rand, exit, atoi 등)
+string.h :	문자열 처리 (strlen, strcpy, strcmp, strcat 등)
+math.h :	수학 함수 (sqrt, pow, sin, cos, abs 등)
+ctype.h :	문자 처리 함수 (isalpha, isdigit, tolower, toupper 등)
+time.h : 시간 및 날짜 처리 (time, clock, difftime, strftime 등)
+stdbool.h :	불리언 타입 지원 (true, false, bool 등 사용 가능)
+limits.h : 자료형의 최대/최소값 상수 (INT_MAX, INT_MIN 등)
+float.h	: 부동소수점 관련 상수 (FLT_MAX, DBL_EPSILON 등)
+assert.h : 디버깅용 단언 함수 (assert() 등)
+stddef.h : 기본 자료형 정보 (size_t, NULL, offsetof 등)
+stdint.h : 고정 크기 정수형 (int32_t, uint8_t, int64_t 등)
+
+
+✅ include, declaration, definition의 차이
+
+포함	#include
+  : 헤더 파일 또는 외부 코드를 가져오기	#include <stdio.h> 등등
+  코드에서 다른 파일의 선언을 가져옴 (함수, 상수 등)
+선언	declaration
+  :	존재를 알려주는 것 (이게 있어! 라고 말함)	int x; / void func(); 등등
+    변수나 함수가 있다고 미리 "알림", 메모리 할당 X
+정의	definition
+  :	실제 구현을 제공하는 것	int x = 10; / void func() { ... } 등등
+    변수나 함수의 실제 내용이 포함되어 있음, 메모리 할당 O
+  
+💡 기억하기 쉽게 요약
+
+#include (가져오기)	: 코드 덩어리 전체를 가져옴 (다른 파일 내용)
+declaration (있다고 알림)	: 함수/변수/구조체 등의 존재를 컴파일러에게 알림
+definition (내용 구현) : 그 선언된 것의 진짜 내용을 작성함
+
+----------------------------------------------------------
+Switch문 형태
+switch(condition)
+{
+    case a:
+        작업 내용
+    break;    -> 빠져나오고 싶을 때
+
+    case b:
+        작업 내용
+
+    case c:
+        작업 내용
+    case d:
+        작업 내용
+    default:
+        작업 내용
+}
+
+---
+예>
+
+#include<stdio.h>
+
+int main()
+{
+  int nInput;
+  
+switch(nInput)
+{
+  case 1:
+      printf("one");
+      printf("\n");
+      break;
+  case 2:
+      printf("two");
+      printf("\n");
+      break;
+  case 3:
+      printf("three");
+      printf("\n");
+      break;
+  default :
+      printf("잘못 입력하셨네요");
+      printf("\n");
+      break;
+}
+}
